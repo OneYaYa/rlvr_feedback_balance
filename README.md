@@ -4,7 +4,7 @@ Compare positive, negative, and mixed group-centered feedback for LoRA fine-tuni
 
 This repository includes experiment code, tests, a finite-policy laboratory, and a completed English report with saved results in [final_submission](final_submission/README.md). See [REMOTE_RUNBOOK.md](REMOTE_RUNBOOK.md) for setup and commands, and the [reproducibility notes](final_submission/reproducibility/README.md) for the recorded experiment settings.
 
-## Feedback methods
+## Feedback method
 
 Each question receives six sampled responses. Reward is 1 when the final numeric answer parses successfully and equals the reference answer, and 0 otherwise. Generated code is never executed.
 
