@@ -1,0 +1,1650 @@
+{
+  "status": "passed",
+  "scope": "static TeX links/structure/citations, numerical-output agreement and asset/code-snapshot integrity",
+  "not_verified": "LaTeX compilation, final typesetting/pagination, or any new model execution",
+  "latex_compiled": false,
+  "available_tex_engines": {
+    "pdflatex": null,
+    "xelatex": null,
+    "lualatex": null,
+    "tectonic": null
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.1.3",
+    "matplotlib": "3.10.0"
+  },
+  "checks_count": 405,
+  "checks": [
+    {
+      "check": "single main.tex document",
+      "passed": true
+    },
+    {
+      "check": "upload contains only main.tex and figures",
+      "passed": true
+    },
+    {
+      "check": "no external TeX or bibliography dependencies",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 20",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 28",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 53",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 62",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 79",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 87",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 106",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 115",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 128",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 146",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 159",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 175",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 188",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 212",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 225",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 258",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 294",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 301",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 402",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 411",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 426",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 435",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 436",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 444",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 457",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 460",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 461",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 469",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 471",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 472",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 485",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 490",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 491",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 499",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 501",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 502",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 515",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 529",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 530",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 538",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 550",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 559",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 560",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 567",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 579",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 590",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 591",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 595",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 607",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 619",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 620",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 625",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 637",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 655",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 656",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 660",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 672",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 686",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 687",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 711",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 723",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 733",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 734",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 758",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 773",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 797",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 809",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 815",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 825",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 826",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 841",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 894",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 909",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 918",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 933",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 948",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 949",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 955",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 968",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 978",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1045",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1057",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1065",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1066",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1074",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1203",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1212",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1226",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1233",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1250",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1259",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1268",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1290",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 1303",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2748",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2769",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2782",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2813",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2939",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2948",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2962",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2964",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2965",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2967",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2973",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2977",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2979",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 2981",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3054",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3063",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3607",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3622",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3735",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3741",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3939",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3948",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3955",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3957",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3958",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3960",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3986",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 3995",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4142",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4170",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4244",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4258",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4387",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4392",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4453",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4462",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4470",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4472",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4473",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4478",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4483",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4484",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4490",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4494",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4496",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4498",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4512",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4515",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4546",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4549",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4561",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4566",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4574",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4583",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4594",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 4597",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5206",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5233",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5246",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5280",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5340",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5355",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5538",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5565",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5573",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 5590",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 6403",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 6445",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 6821",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 6832",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 6873",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 6876",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7418",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7431",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7542",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7548",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7549",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7551",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7559",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7561",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7562",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7564",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7632",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 7651",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8123",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8130",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8183",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8209",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8219",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8520",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8528",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8541",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8547",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 8554",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9142",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9150",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9158",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9164",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9200",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9211",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9212",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9216",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9225",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9233",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9234",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9241",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9533",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9539",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9550",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9556",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9567",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9573",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9584",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9590",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9632",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9640",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9651",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9896",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9904",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9913",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9919",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 9925",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 10006",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 10015",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 10158",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 10173",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 10508",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 10523",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 11069",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 11084",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 11864",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 11871",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 11924",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 11952",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 11962",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 12380",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 12388",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 12403",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 12409",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 12416",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 12873",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 12905",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 14609",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 14636",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15431",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15447",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15448",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15450",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15492",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15507",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15640",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15645",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15672",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15722",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15752",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15766",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15848",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15865",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15878",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15911",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15943",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 15958",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16029",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16046",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16059",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16092",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16123",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16140",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16248",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16265",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16278",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16311",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16340",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16351",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16426",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16443",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16456",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16489",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16520",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16539",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16611",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16628",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16641",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16674",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16681",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16697",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16703",
+      "passed": true
+    },
+    {
+      "check": "main.tex: no unmatched closing brace at 16712",
+      "passed": true
+    },
+    {
+      "check": "main.tex: balanced braces",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment equation",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment equation",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment equation",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment figure",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment tabular",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment table",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment figure",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment thebibliography",
+      "passed": true
+    },
+    {
+      "check": "main.tex: environment document",
+      "passed": true
+    },
+    {
+      "check": "main.tex: all environments closed",
+      "passed": true
+    },
+    {
+      "check": "figure exists: figures/fig1_training.pdf",
+      "passed": true
+    },
+    {
+      "check": "figure exists: figures/fig2_evaluation.pdf",
+      "passed": true
+    },
+    {
+      "check": "no duplicate labels",
+      "passed": true
+    },
+    {
+      "check": "all referenced labels exist",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "all cited bibliography entries exist",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "all six bibliography entries cited",
+      "passed": true
+    },
+    {
+      "check": "no TODO/TBD placeholders in report",
+      "passed": true
+    },
+    {
+      "check": "two report figures and previews",
+      "passed": true
+    },
+    {
+      "check": "upload contains exactly the two referenced figure PDFs",
+      "passed": true
+    },
+    {
+      "check": "one core table and two multi-panel figures",
+      "passed": true
+    },
+    {
+      "check": "five main sections",
+      "passed": true
+    },
+    {
+      "check": "fig2_evaluation.png: readable preview",
+      "passed": true,
+      "detail": [
+        2500,
+        784
+      ]
+    },
+    {
+      "check": "fig1_training.png: readable preview",
+      "passed": true,
+      "detail": [
+        2500,
+        771
+      ]
+    },
+    {
+      "check": "fig2_evaluation.pdf: PDF file signature",
+      "passed": true
+    },
+    {
+      "check": "fig1_training.pdf: PDF file signature",
+      "passed": true
+    },
+    {
+      "check": "all four parsing rates agree with report",
+      "passed": true
+    },
+    {
+      "check": "four complete evaluation rows",
+      "passed": true
+    },
+    {
+      "check": "base: CSV/JSON pass1 agreement",
+      "passed": true
+    },
+    {
+      "check": "base: CSV/JSON pass2 agreement",
+      "passed": true
+    },
+    {
+      "check": "base: CSV/JSON pass4 agreement",
+      "passed": true
+    },
+    {
+      "check": "base: CSV/JSON pass6 agreement",
+      "passed": true
+    },
+    {
+      "check": "base: response category accounting",
+      "passed": true
+    },
+    {
+      "check": "psr: CSV/JSON pass1 agreement",
+      "passed": true
+    },
+    {
+      "check": "psr: CSV/JSON pass2 agreement",
+      "passed": true
+    },
+    {
+      "check": "psr: CSV/JSON pass4 agreement",
+      "passed": true
+    },
+    {
+      "check": "psr: CSV/JSON pass6 agreement",
+      "passed": true
+    },
+    {
+      "check": "psr: response category accounting",
+      "passed": true
+    },
+    {
+      "check": "nsr: CSV/JSON pass1 agreement",
+      "passed": true
+    },
+    {
+      "check": "nsr: CSV/JSON pass2 agreement",
+      "passed": true
+    },
+    {
+      "check": "nsr: CSV/JSON pass4 agreement",
+      "passed": true
+    },
+    {
+      "check": "nsr: CSV/JSON pass6 agreement",
+      "passed": true
+    },
+    {
+      "check": "nsr: response category accounting",
+      "passed": true
+    },
+    {
+      "check": "mixed: CSV/JSON pass1 agreement",
+      "passed": true
+    },
+    {
+      "check": "mixed: CSV/JSON pass2 agreement",
+      "passed": true
+    },
+    {
+      "check": "mixed: CSV/JSON pass4 agreement",
+      "passed": true
+    },
+    {
+      "check": "mixed: CSV/JSON pass6 agreement",
+      "passed": true
+    },
+    {
+      "check": "mixed: response category accounting",
+      "passed": true
+    },
+    {
+      "check": "all method-to-method pass1 intervals span zero",
+      "passed": true
+    },
+    {
+      "check": "all baseline pass1 intervals above zero",
+      "passed": true
+    },
+    {
+      "check": "saved artifact audit completed",
+      "passed": true
+    },
+    {
+      "check": "audit counter agrees",
+      "passed": true
+    },
+    {
+      "check": "compact figure replay audit passed",
+      "passed": true
+    },
+    {
+      "check": "compact figures use the audited experiment banks",
+      "passed": true
+    },
+    {
+      "check": "20 token-budget rows",
+      "passed": true
+    },
+    {
+      "check": "base: budgeted success monotonic",
+      "passed": true
+    },
+    {
+      "check": "base: largest budget equals pass6",
+      "passed": true
+    },
+    {
+      "check": "base: reported one-cap budget score agrees",
+      "passed": true
+    },
+    {
+      "check": "psr: budgeted success monotonic",
+      "passed": true
+    },
+    {
+      "check": "psr: largest budget equals pass6",
+      "passed": true
+    },
+    {
+      "check": "psr: reported one-cap budget score agrees",
+      "passed": true
+    },
+    {
+      "check": "nsr: budgeted success monotonic",
+      "passed": true
+    },
+    {
+      "check": "nsr: largest budget equals pass6",
+      "passed": true
+    },
+    {
+      "check": "nsr: reported one-cap budget score agrees",
+      "passed": true
+    },
+    {
+      "check": "mixed: budgeted success monotonic",
+      "passed": true
+    },
+    {
+      "check": "mixed: largest budget equals pass6",
+      "passed": true
+    },
+    {
+      "check": "mixed: reported one-cap budget score agrees",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: run_llm.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: src/eval_metrics.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: requirements-llm.txt",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/advantages.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/check.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/common.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/data.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/evaluate.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/model.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/plan.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/summarize.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/train.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: llm/verify_resume.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: scripts/recheck_deterministic.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: scripts/remote_env.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches psr: scripts/run_stage.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: run_llm.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: src/eval_metrics.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: requirements-llm.txt",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/advantages.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/check.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/common.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/data.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/evaluate.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/model.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/plan.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/summarize.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/train.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: llm/verify_resume.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: scripts/recheck_deterministic.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: scripts/remote_env.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches nsr: scripts/run_stage.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: run_llm.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: src/eval_metrics.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: requirements-llm.txt",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/advantages.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/check.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/common.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/data.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/evaluate.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/model.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/plan.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/summarize.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/train.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: llm/verify_resume.py",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: scripts/recheck_deterministic.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: scripts/remote_env.sh",
+      "passed": true
+    },
+    {
+      "check": "code snapshot matches mixed: scripts/run_stage.sh",
+      "passed": true
+    },
+    {
+      "check": "actual config snapshot agrees",
+      "passed": true
+    },
+    {
+      "check": "complete illustrative answer banks",
+      "passed": true
+    }
+  ]
+}

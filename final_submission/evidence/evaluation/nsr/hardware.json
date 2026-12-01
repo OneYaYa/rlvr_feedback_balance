@@ -1,0 +1,31 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "vram_gib": 31.356689453125,
+  "capability": [
+    12,
+    0
+  ],
+  "torch_cuda": "12.8",
+  "compiled_arches": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120",
+    "compute_120"
+  ],
+  "runtime": {
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": false,
+    "cublas_workspace_config": ":4096:8",
+    "python_hash_seed": "42",
+    "math_sdp": true,
+    "flash_sdp": false,
+    "mem_efficient_sdp": false,
+    "cudnn_sdp": false,
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "cudnn_benchmark": false
+  }
+}

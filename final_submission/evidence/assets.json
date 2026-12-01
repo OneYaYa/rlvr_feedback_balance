@@ -1,0 +1,13 @@
+{
+  "model_path": "/root/autodl-tmp/.autodl/rlvr-p5-feedback-balance/artifacts/hf-cache/hub/models--Qwen--Qwen2.5-Math-1.5B-Instruct/snapshots/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "model_sha": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+  "dataset_sha": "740312add88f781978c0658806c59bc2815b9866",
+  "dataset_revision_reused_from_manifest": false,
+  "requested": {
+    "model_id": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+    "model_revision": "main",
+    "dataset_id": "openai/gsm8k",
+    "dataset_revision": "main",
+    "dataset_config": "main"
+  }
+}

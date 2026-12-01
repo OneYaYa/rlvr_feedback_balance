@@ -1,0 +1,37 @@
+{
+  "rollout_batches": 125,
+  "optimizer_steps": 122,
+  "skipped_steps": 3,
+  "generated_responses": 6000,
+  "generated_tokens": 2061330,
+  "prompt_tokens": 816030,
+  "all_correct_groups": 457,
+  "all_wrong_groups": 39,
+  "mixed_groups": 504,
+  "parse_failures": 823,
+  "truncated_responses": 81,
+  "duplicate_responses": 0,
+  "parse_failure_reasons": {
+    "nonterminal_answer": 588,
+    "invalid_numeric_answer": 46,
+    "missing_final_marker": 155,
+    "malformed_box": 34
+  },
+  "answer_marker_counts": {
+    "boxed": 5827,
+    "missing": 155,
+    "boxed_literal": 6,
+    "hash": 12
+  },
+  "gradient_norm_sum": 0.4977999835391529,
+  "gradient_norm_max": 0.007350783329457045,
+  "groups": 1000,
+  "training_seconds": 13704.93775356561,
+  "generation_seconds": 13298.1112145558,
+  "checkpoint_seconds": 5.1378042213618755,
+  "validation_seconds": 0.0,
+  "consecutive_zero_batches": 0,
+  "peak_allocated_gib": 9.439770698547363,
+  "peak_reserved_gib": 24.7734375,
+  "initial_adapter_hash": "705e1eb1d8ff838da77e14a187498d338726235be4118b0caf43185af2c18a27"
+}

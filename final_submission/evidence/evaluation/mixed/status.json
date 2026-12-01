@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "attempt": 1,
+  "pid": 53725,
+  "started_at": "2026-10-30T07:18:48Z",
+  "log": "runs/instruct/eval_test/mixed/console-attempt-001.log",
+  "config_hash": "e9a3825c87d5c7ef85cf51b61dad6dd04b6212dc0688d1183ea6040739238b99",
+  "finished_at": "2026-10-30T11:13:37Z",
+  "elapsed_seconds": 14089.776144102216
+}

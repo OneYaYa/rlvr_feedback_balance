@@ -1,0 +1,4 @@
+method,retained_coverage,gained_coverage,lost_coverage,neither_covered
+psr,1188,21,23,87
+nsr,1194,17,17,91
+mixed,1195,20,16,88

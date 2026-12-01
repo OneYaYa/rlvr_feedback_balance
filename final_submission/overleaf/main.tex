@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array}
+\usepackage{xcolor,fancyhdr,caption,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,citecolor=teal!65!black,urlcolor=blue!60!black]{hyperref}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\reportauthor}{Yue Pan}
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Learning from Correct and Incorrect Responses}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\hypersetup{pdftitle={Feedback Polarity in RLVR for Mathematical Reasoning: Final Report},pdfauthor={Yue Pan}}
+\title{Learning from Correct and Incorrect Responses\\[0.3em]
+\large Final Report: Feedback Polarity in RLVR for Mathematical Reasoning}
+\author{\reportauthor}
+\date{October 30, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Reinforcement learning with verifiable rewards (RLVR) uses automatically checked outcomes to improve a language model. A correct response can be reinforced, an incorrect response can be discouraged, or both signals can be used. This project asks how that choice affects a small math model when initialization, training questions, optimizer settings, and evaluation are held fixed.
+
+The comparison uses positive-only (PSR), negative-only (NSR), and mixed weighting of group-centered advantages. We ask three related questions: does each method improve single-answer success; does any improvement extend to success across repeated attempts; and do the apparent differences persist when generated tokens, rather than the number of attempts alone, limit inference? These are evaluated on the completed experiment, without claiming a preregistered hypothesis test. We also inspect training gradients and output-format failures to distinguish an accuracy result from an optimization or verification artifact.
+
+Three LoRA adapters start from Qwen2.5-Math-1.5B-Instruct and the same adapter initialization. Each processes the same 1,000 GSM8K training questions, and all four models, including the initial checkpoint, are evaluated on the full test set. The main observation is a small pass@1 improvement for all three methods. Mixed has the highest point estimates, but the experiment does not resolve a ranking between the trained methods.
+
+\section{Feedback formulation}
+\subsection{Centering and polarity weights}
+For question $x$, sample $G=6$ responses $Y_i$ and use a fixed binary verifier to assign rewards $r_i\in\{0,1\}$. Let
+\begin{equation}
+\bar r=\frac{1}{G}\sum_{j=1}^{G}r_j,\qquad A_i=r_i-\bar r,\qquad
+B_i=w_+\max(A_i,0)+w_-\min(A_i,0),
+\end{equation}
+where $(w_+,w_-)=(1,0)$ for PSR, $(0,1)$ for NSR, and $(1/2,1/2)$ for Mixed. Thus PSR keeps only positive $A_i$, NSR only negative $A_i$, and Mixed uses $B_i=A_i/2$. The coefficients are detached during differentiation. The implemented rescale factor is exactly one: there is no multiplication by two, standard-deviation normalization, or second centering.
+
+This differs from the raw-feedback family $r_i-(1-\lambda)$. A response-independent baseline leaves the expected score-function gradient unchanged under the standard assumptions \citep{greensmith2004}, but subtracting the group mean from that raw family removes $\lambda$ entirely. Our weighting is applied \emph{after} centering and defines a different update; equal expected gradients of raw feedback do not establish equality here. For a binary group with success fraction $q$, all three methods do satisfy
+\begin{equation}
+\frac{1}{G}\sum_i |B_i|=q(1-q).
+\end{equation}
+Their absolute coefficient masses agree on the same sampled group, while score-weighted gradients and Adam updates can still differ.
+
+\subsection{Loss and zero-signal groups}
+The loss uses the fixed completion-length denominator of Dr.~GRPO \citep{liu2025drgrpo}, with no KL penalty and one optimizer update per fresh rollout. For $N=8\times6=48$ responses and maximum completion length $L_{\max}=1024$, its local gradient has the response weighting
+\begin{equation}
+-\frac{1}{N L_{\max}}\sum_{i=1}^{N} B_i\sum_t M_{it}\nabla_\theta\log\pi_\theta(y_{it}\mid x_i,y_{i,<t}),
+\end{equation}
+where $M_{it}$ includes generated tokens, including EOS when present, and excludes prompts and padding. The configured policy-ratio clip is 0.2; with one update at the sampling policy it does not act as repeated clipped optimization on a reused bank. Backward microbatches accumulate to the denominator $48\times1024$, including responses with zero coefficient.
+
+All-correct and all-wrong groups have zero centered advantage. If all eight groups in a rollout are homogeneous, both optimizer and scheduler steps are skipped. We do not force negative answers or replace homogeneous groups to manufacture a signal.
+
+\section{Language-model experiments}
+\subsection{Task, model, and initial baseline}
+The task is GSM8K mathematical word-problem solving \citep{cobbe2021gsm8k}. The saved split uses 6,973 training questions and reserves 500 questions that remain unused for validation; the complete official test set has 1,319 questions. The model is \texttt{Qwen2.5-Math-1.5B-Instruct} \citep{yang2024qwenmath}. Its initial, unadapted Instruct checkpoint is the baseline, not the non-Instruct model.
+
+Inputs use the tokenizer's chat template with a fixed system message and a user message containing only the question. The system requests concise reasoning, no simulated code, and one final decimal number in \verb|\boxed{number}|. Gold answers and reference solutions are absent from the prompt. The versioned numeric verifier extracts the last explicit boxed or \verb|####| answer, canonicalizes the scalar, and checks that it is terminal; short same-line unit suffixes are accepted by a fixed lexical rule. Reward is one exactly when this supported answer equals gold. Parse failures and parsed wrong answers both receive zero and are recorded separately. Generated code is never executed, and the verifier does not certify the reasoning.
+
+\subsection{Training procedure and evaluation metrics}
+All three arms use seed 42, the same initial LoRA weights, and the same ordered training questions without replacement. The actual run budget is 125 rollouts of eight questions, with six responses per question: 1,000 questions and 6,000 responses per arm, not a full epoch of the training pool. LoRA rank is 8, alpha 16, with zero dropout on the $q,k,v,o$ projections \citep{hu2021lora}. AdamW uses constant learning rate $10^{-5}$, weight decay zero, and gradient-norm threshold 1.0. Training runs in BF16 with gradient checkpointing on one RTX 5090. Generation and backward microbatches contain 18 and six responses, respectively; prompt and completion limits are each 1,024 tokens.
+
+Training samples at temperature 1.0 and top-$p=1.0$. Final test samples use temperature 0.8 and top-$p=0.95$, with six answers per question. Only the predetermined batch-125 final checkpoint is used for each trained model. No validation accuracy was measured; the curves in Figure~\ref{fig:training} are on-policy training diagnostics.
+
+For a six-answer bank with $c_x$ correct responses, we average
+$1-\binom{6-c_x}{k}/\binom{6}{k}$ over questions to estimate pass@$k$, for $k\in\{1,2,4,6\}$ \citep{chen2021evaluating}. Pass@1 is sampled-answer accuracy, not greedy accuracy; pass@6 is verifier-oracle coverage, not an automatic answer-selection system. The four evaluations contain 31,656 responses in total. Differences use 10,000 paired question bootstrap resamples with seed 42, keeping each six-answer bank together. The percentile 95\% intervals are pointwise and unadjusted for multiple comparisons; they are conditional on these models and banks, not across training seeds.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/fig1_training.pdf}
+\caption{Training behavior: (a) verifier reward, (b) parsing failures, and (c) pre-clipping LoRA gradient norm. Faint lines show raw batches; solid lines are trailing means over up to ten batches, excluding missing gradient observations from skipped steps. These are not validation curves or confidence bands.}
+\label{fig:training}
+\end{figure}
+
+For the token-budget comparison, the saved six responses are consumed in sample-index order. All generated tokens count, including failed or capped attempts and EOS when present; prompts are excluded. A response that does not fit consumes the remaining budget and is unsuccessful, without reparsing its prefix. A question succeeds only if a full recorded response with reward one fits. Budgets are $L/2,L,2L,4L,6L$, with $L=1024$, and at most six attempts. This is a post-hoc analysis of the existing banks, not a new inference experiment or an unlimited-attempt estimate.
+
+\subsection{Results}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+% BEGIN GENERATED: main_results
+\begin{tabular}{lrrrrl}
+\toprule
+Model & pass@1 & pass@2 & pass@4 & pass@6 & $\Delta$ pass@1 [95\% interval] \\
+\midrule
+Initial Instruct & 74.97 & 84.08 & 89.85 & 91.81 & --- \\
+PSR & 75.87 & 84.28 & 89.49 & 91.66 & +0.90 [0.24, 1.58] \\
+NSR & 76.12 & 84.48 & 89.64 & 91.81 & +1.15 [0.51, 1.82] \\
+Mixed & \textbf{76.17} & \textbf{84.67} & \textbf{90.06} & \textbf{92.12} & +1.20 [0.49, 1.92] \\
+\bottomrule
+\end{tabular}
+% END GENERATED: main_results
+\caption{Full GSM8K test results. Pass@$k$ values are percentages; change from the initial Instruct model and its paired 95\% interval are percentage points. Bold marks the highest point estimates, not an established ranking. One training seed was used.}
+\label{tab:test}
+\end{table}
+
+Three findings stand out. First, all three methods increase pass@1 (Table~\ref{tab:test}). PSR gains 0.90 percentage points, NSR 1.15, and Mixed 1.20. Their paired intervals lie above zero in this fixed-run comparison (Figure~\ref{fig:evaluation}b). However, Mixed exceeds NSR by only four accepted responses out of 7,914. Mixed minus PSR has interval $[-0.24,0.86]$ points, Mixed minus NSR $[-0.54,0.63]$, and NSR minus PSR $[-0.29,0.81]$. None resolves an ordering between the methods.
+
+Second, a single-answer gain does not imply broader repeated-sampling coverage (Figure~\ref{fig:evaluation}a). PSR's pass@4 and pass@6 point estimates decrease slightly; NSR matches the initial pass@6. Mixed gains 0.30 points in pass@6, but its interval $[-0.61,1.21]$ includes zero. The initial bank covers 1,211 questions at least once; Mixed covers 1,215, gaining 20 and losing 16 relative to the initial bank. These are finite-sample transitions rather than proof of permanent skill acquisition or forgetting. Under a 1,024-token budget, success is 83.70\% for the initial model, 83.78\% for PSR, 84.69\% for NSR, and 85.60\% for Mixed (Figure~\ref{fig:evaluation}c). These additional point estimates do not establish a budgeted-performance ranking. At $6L$, every saved bank fits and the metric equals pass@6.
+
+Third, training diagnostics and test behavior tell different parts of the story. Mixed has the highest cumulative all-correct training-group rate (49.5\%) and lowest training parsing-failure rate (12.27\%). On test, NSR has the lowest parsing-failure rate: 7.00\%, versus 7.27\% initially, 7.20\% for PSR, and 7.19\% for Mixed. Mixed produces 95 additional accepted responses but only six fewer unparsed responses than the initial model; fewer aggregate format failures alone do not explain its gain. Mean completion lengths decrease modestly, from 324.7 tokens initially to 322.7, 321.9, and 320.4 for PSR, NSR, and Mixed.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figures/fig2_evaluation.pdf}
+\caption{Final evaluation: (a) pass@$k$ from six sampled answers, (b) pass@1 differences from the initial model with paired question bootstrap 95\% intervals, and (c) success within a generated-token budget, using the saved answer order and at most six attempts ($L=1024$). Panel (c) shows descriptive point estimates without uncertainty intervals. The vertical axes in (a) and (c) are truncated to show the small differences.}
+\label{fig:evaluation}
+\end{figure}
+
+PSR, NSR, and Mixed execute 124, 122, and 123 optimizer steps, respectively; the other rollouts skip zero signals. Mean pre-clipping gradient norms are 0.00206, 0.00408, and 0.00217. NSR's norm is larger, but the maximum across all arms, 0.00842, remains below the clipping threshold. A norm measured across changing policies and questions is not an estimate of fixed-policy gradient variance, and its size alone is not evidence of instability.
+
+\section{Difficulties and open questions}
+The first difficulty is isolating polarity from the update it defines. Group centering changes the raw-feedback problem, and adaptive optimization further separates a coefficient comparison from an equal-step comparison. Matching absolute coefficient mass on one bank does not hold gradient directions, norms, or subsequent generated banks fixed. No fixed-policy covariance study was performed, so this experiment cannot verify a variance-based mechanism for the observed ranking.
+
+The second is verification. About 7\% of test responses remain unparsed, mainly because generation continues after an answer. A correct final number can receive reward even with incoherent reasoning or simulated code, while correct mathematics in an unsupported format can receive zero. Training and test also use different sampling settings, so their aggregate reward and failure rates are not directly comparable learning curves. Future verifier analysis should separate numerical errors from format-dependent false negatives through a fixed manual audit.
+
+The third is resolution and cost. The experiment uses one already math-adapted model, one training seed, and only 14.34\% of the available training pool. Historical exposure to GSM8K in the model's original development is not excluded. Six-answer banks limit coverage resolution, and the bootstrap does not measure training-seed variability. Recorded training takes 11.22 hours across the three arms; four evaluations add 14.36 hours of generation, totaling 25.58 hours before setup, idle gaps, transfers, and checkpoint I/O. This exceeds the earlier 24-hour target. Equal question and answer budgets do not imply equal token costs or equal wall time.
+
+\section{Conclusion and future work}
+All three sign-weighted centered-advantage methods modestly improve sampled pass@1 over the initial Instruct model in this completed run. Mixed reaches 76.17\% pass@1 and 92.12\% pass@6, the highest point estimates, while NSR has the fewest parsing failures. The evidence is stronger for a small adaptation gain than for a ranking of feedback methods or a gain in six-attempt coverage.
+
+The next experiments should repeat training across several seeds, test a second model or task, and compare fixed-policy gradient statistics with actual optimizer steps. Token-budget analysis should include more sampled attempts and uncertainty estimates. Those are future directions, not experiments completed in this report; the current submission reports the saved runs as they are.
+
+\FloatBarrier
+\begin{thebibliography}{6}
+\small
+\bibitem[Greensmith et~al.(2004)]{greensmith2004}
+E. Greensmith, P. L. Bartlett, and J. Baxter.
+Variance Reduction Techniques for Gradient Estimates in Reinforcement Learning.
+\emph{JMLR}, 5:1471--1530, 2004.
+\url{https://www.jmlr.org/papers/v5/greensmith04a.html}.
+
+\bibitem[Liu et~al.(2025)]{liu2025drgrpo}
+Z. Liu et~al. Understanding R1-Zero-Like Training: A Critical Perspective.
+\emph{arXiv:2503.20783}, 2025.
+\url{https://arxiv.org/abs/2503.20783}.
+
+\bibitem[Cobbe et~al.(2021)]{cobbe2021gsm8k}
+K. Cobbe et~al. Training Verifiers to Solve Math Word Problems.
+\emph{arXiv:2110.14168}, 2021.
+\url{https://arxiv.org/abs/2110.14168}.
+
+\bibitem[Yang et~al.(2024)]{yang2024qwenmath}
+A. Yang et~al. Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement.
+\emph{arXiv:2409.12122}, 2024.
+\url{https://arxiv.org/abs/2409.12122}.
+
+\bibitem[Hu et~al.(2021)]{hu2021lora}
+E. J. Hu et~al. LoRA: Low-Rank Adaptation of Large Language Models.
+\emph{arXiv:2106.09685}, 2021.
+\url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[Chen et~al.(2021)]{chen2021evaluating}
+M. Chen et~al. Evaluating Large Language Models Trained on Code.
+\emph{arXiv:2107.03374}, 2021.
+\url{https://arxiv.org/abs/2107.03374}.
+\end{thebibliography}
+\end{document}

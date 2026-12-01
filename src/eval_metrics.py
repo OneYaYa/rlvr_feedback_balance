@@ -40,7 +40,37 @@ def collision_diversity(labels):
 
 # Strict numeric verifier. Parse failures remain a separate category in reports.
 NUMBER = re.compile(r"[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)")
-BOX = re.compile(r"\\boxed\s*\{([^{}]*)\}")
+BOX = re.compile(r"(?:\\boxed|(?<![\w\\])boxed)\s*\{([^{}]*)\}")
+ANSWER_MARKER = re.compile(r"\\boxed\s*\{|(?<![\w\\])boxed\s*\{|####")
+ANSWER_TAIL = re.compile(r"[\s.,;:!?*`$\\()\[\]]*")
+UNIT_SUFFIX = re.compile(r"[A-Za-z%°]+(?:[ -][A-Za-z%°]+){0,11}\.?")
+SUFFIX_START_STOPWORDS = frozenset('a an the and or to for of on in at by from this that these those '
+                                  'we i it how what why when where who which another new next then'.split())
+SUFFIX_STOPWORDS = frozenset('answer question problem solve calculate compute python code print '
+                           'however but instead actually wrong incorrect not is are was were be '
+                           'being been has have had will would should could can must means '
+                           'boxed unboxed nan inf infinity undefined'.split())
+VERIFIER_VERSION = 'numeric_final_marker_v3'
+
+
+def terminal_answer_tail(tail):
+    """Allow a bounded same-line unit phrase, not another sentence or computation.
+
+    E.g. closing math delimiters followed by 'dollars.' or 'clips in April and May.'.
+    This is a transparent lexical guard, not semantic validation of the reasoning.
+    """
+    if ANSWER_TAIL.fullmatch(tail) is not None:
+        return True
+    if '\n' in tail.rstrip('\r\n \t') or '\r' in tail.rstrip('\r\n \t'):
+        return False
+    suffix = re.sub(r'^(?:\s|\\[)\]]|[)\]$*`])+', '', tail)
+    suffix = re.sub(r'(?:\s|\\[)\]]|[)\]$*`])+$', '', suffix)
+    if UNIT_SUFFIX.fullmatch(suffix) is None:
+        return False  # rejects digits, operators, code, internal sentence punctuation and long text
+    if suffix.rstrip('.') in ('%', '°'):
+        return True
+    words = re.findall(r'[A-Za-z]+', suffix.lower())
+    return bool(words) and words[0] not in SUFFIX_START_STOPWORDS and not (set(words) & SUFFIX_STOPWORDS)
 
 
 def canonical_number(text):
@@ -54,12 +84,63 @@ def canonical_number(text):
     return out.rstrip('0').rstrip('.') if '.' in out else out
 
 
+def parse_answer_details(text):
+    """Take the last explicit answer marker, regardless of its type; never guess a number.
+
+    Primary format is \\boxed{decimal}; #### decimal on its own final line is accepted.
+    A later malformed/tampered marker cannot fall back to an earlier correct marker.
+    Gold is intentionally absent from this function's inputs.
+    """
+    result = {'parsed_answer': None, 'answer_marker': None, 'parse_failure_reason': None,
+              'verifier_version': VERIFIER_VERSION}
+    markers = list(ANSWER_MARKER.finditer(text))
+    if not markers:
+        return {**result, 'parse_failure_reason': 'missing_final_marker'}
+    marker = markers[-1]
+    if marker.group() != '####':
+        result['answer_marker'] = 'boxed' if marker.group().startswith('\\') else 'boxed_literal'
+        match = BOX.match(text, marker.start())
+        if match is None:
+            return {**result, 'parse_failure_reason': 'malformed_box'}
+        value, tail = match.group(1).strip(), text[match.end():]
+    else:
+        result['answer_marker'] = 'hash'
+        content = text[marker.end():].lstrip()
+        lines = content.splitlines(keepends=True)
+        value = lines[0].strip() if lines else ''
+        tail = '\n' + ''.join(lines[1:]) if len(lines) > 1 else ''
+    # Accept simple wrappers around a marked scalar, never expressions/fractions/units.
+    for left, right in (('\\(', '\\)'), ('\\[', '\\]'), ('$$', '$$'), ('$', '$'), ('**', '**')):
+        if value.startswith(left) and value.endswith(right) and len(value) >= len(left) + len(right):
+            value = value[len(left):-len(right)].strip()
+            break
+    number = canonical_number(value)
+    if number is None and result['answer_marker'] == 'hash':
+        # A scalar immediately after the explicit marker may have the same short unit suffix.
+        # Never search arbitrary prose or consult gold to select a number.
+        numeric_prefix = NUMBER.match(value)
+        if numeric_prefix is not None:
+            number = canonical_number(numeric_prefix.group())
+            tail = value[numeric_prefix.end():] + tail
+    if number is None:
+        return {**result, 'parse_failure_reason': 'invalid_numeric_answer'}
+    if not terminal_answer_tail(tail):
+        return {**result, 'parse_failure_reason': 'nonterminal_answer'}
+    return {**result, 'parsed_answer': number}
+
+
 def parse_answer(text):
-    # Require the final box occurrence to close and contain one complete decimal.
-    starts=list(re.finditer(r"\\boxed\s*\{",text))
-    if not starts: return None
-    match=BOX.match(text,starts[-1].start())
-    return canonical_number(match.group(1)) if match else None
+    return parse_answer_details(text)['parsed_answer']
+
+
+def verify_answer(text, gold):
+    """The sole binary reward: parseable final number equals the canonical gold number."""
+    target = canonical_number(gold)
+    if target is None:
+        raise ValueError('Verifier gold must be a finite decimal number')
+    parsed = parse_answer_details(text)
+    return {**parsed, 'parse_failed': parsed['parsed_answer'] is None,
+            'reward': int(parsed['parsed_answer'] is not None and parsed['parsed_answer'] == target)}
 
 
 def gold_answer(text):
@@ -73,7 +154,7 @@ def normalize_text(text):
     return ' '.join(text.split())
 
 
-def summarize_records(records, ks=(1,4,16)):
+def summarize_records(records, ks=(1,2,4,6)):
     """Macro averages over prompts; plugin entropies are descriptive only."""
     banks=defaultdict(list)
     for r in records: banks[str(r['prompt_id'])].append(r)
@@ -91,6 +172,9 @@ def summarize_records(records, ks=(1,4,16)):
         counts=np.array(list(Counter(labels).values()),dtype=float)
         c=sum(int(r['reward']) for r in bank)
         row={'prompt_id':pid,'n':n,'correct':c,'pass1':c/n,
+             'all_correct_group':int(c == n), 'all_wrong_group':int(c == 0),
+             'mixed_group':int(0 < c < n),
+             'exact_duplicate_response_rate':1-len(set(texts))/n,
              'distinct_parsed_answers':len(set(valid)), 'distinct_texts':len(set(texts)),
              'answer_entropy_with_unparsed':entropy(counts/n),
              'answer_collision_diversity_with_unparsed':collision_diversity(labels),

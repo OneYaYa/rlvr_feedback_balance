@@ -1,0 +1,28 @@
+[
+  {
+    "selection": "largest_count_increase",
+    "prompt_id": "gsm8k:740312add88f781978c0658806c59bc2815b9866:test:154",
+    "question": "On Mondays, Wednesdays, and Fridays, college student Kimo has three 1-hour  classes each day.  On Tuesdays and Thursdays, he has two 2-hour classes each day.  In one semester, there are 16 weeks of school.  In one semester, how many hours does Kimo spend attending classes?",
+    "source_index": 154,
+    "gold": "272",
+    "correct_of_6": {
+      "base": 0,
+      "psr": 2,
+      "nsr": 3,
+      "mixed": 4
+    }
+  },
+  {
+    "selection": "largest_count_decrease",
+    "prompt_id": "gsm8k:740312add88f781978c0658806c59bc2815b9866:test:6",
+    "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How many sheep do Toulouse, Charleston, and Seattle have together if Seattle has 20 sheep?",
+    "source_index": 6,
+    "gold": "260",
+    "correct_of_6": {
+      "base": 5,
+      "psr": 3,
+      "nsr": 3,
+      "mixed": 2
+    }
+  }
+]

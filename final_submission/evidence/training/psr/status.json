@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "attempt": 1,
+  "pid": 46396,
+  "started_at": "2026-10-28T23:24:08Z",
+  "log": "runs/instruct/psr/console-attempt-001.log",
+  "config_hash": "fb0aae0b1e8f8404e7c62e9ab6f9b6e445306c0a3971779e3c0768ff7ad876ae",
+  "finished_at": "2026-10-29T03:08:44Z",
+  "elapsed_seconds": 13476.302949927747
+}

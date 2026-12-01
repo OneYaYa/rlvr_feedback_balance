@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "attempt": 1,
+  "pid": 35784,
+  "started_at": "2026-10-30T03:20:22Z",
+  "log": "runs/instruct/eval_test/nsr/console-attempt-001.log",
+  "config_hash": "d34f05a5d9b189e9aef1bbe67a3afb68590be8c8dce2f0a30fb56215c5557a1a",
+  "finished_at": "2026-10-30T07:18:45Z",
+  "elapsed_seconds": 14303.051961787045
+}

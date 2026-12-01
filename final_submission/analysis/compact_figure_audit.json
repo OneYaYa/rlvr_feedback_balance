@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "model": "base",
+      "monotonic": true,
+      "budget_6144_equals_pass6": true,
+      "ordered_replay_matches_prefix_sums": true,
+      "questions": 1319
+    },
+    {
+      "model": "psr",
+      "monotonic": true,
+      "budget_6144_equals_pass6": true,
+      "ordered_replay_matches_prefix_sums": true,
+      "questions": 1319
+    },
+    {
+      "model": "nsr",
+      "monotonic": true,
+      "budget_6144_equals_pass6": true,
+      "ordered_replay_matches_prefix_sums": true,
+      "questions": 1319
+    },
+    {
+      "model": "mixed",
+      "monotonic": true,
+      "budget_6144_equals_pass6": true,
+      "ordered_replay_matches_prefix_sums": true,
+      "questions": 1319
+    }
+  ],
+  "budgets": [
+    512,
+    1024,
+    2048,
+    4096,
+    6144
+  ],
+  "post_hoc": true,
+  "maximum_answers_per_question": 6,
+  "source_hashes": {
+    "runs/instruct/eval_test/base/responses.jsonl": "8937b7239c54bdfe7219a1d31f7007d10fea94c3051286ffff1059beb7e7563e",
+    "runs/instruct/eval_test/psr/responses.jsonl": "86cf0820cd74dc95d76874eeb8f8f8cd32452a18423d3565bb945b0fa788d992",
+    "runs/instruct/eval_test/nsr/responses.jsonl": "a848a3b2f6ed0169c217919a0a800e1be24050e34b6cb8c3a0d4484ae89dd823",
+    "runs/instruct/eval_test/mixed/responses.jsonl": "410f0c42c49d026664db4d16bcef58bf578df2cfad426c9156dcf6ebfe48d9ef"
+  },
+  "not_measured": "unlimited attempts, new generations at different caps, or actual online latency"
+}
