@@ -11,11 +11,13 @@ logs/
 data/
 models/
 checkpoints/
-results/*
-!results/README.md
+/local_only/
+/final_submission/
+/deliverables/
+/midterm_report_sample.pdf
+/RLVR_Project_Proposal.pdf
 *.safetensors
 *.pt
 *.bin
 *.npz
-deliverables/*.zip
 *_executed.ipynb

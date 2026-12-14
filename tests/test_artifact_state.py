@@ -45,7 +45,7 @@ class ArtifactState(unittest.TestCase):
             out = Path(temp) / "summary"
             summarize(Path(temp) / 'no-experiments', Path(temp) / 'no-evaluations', out, 10)
             rows = read_json(out / "summary.json")['rows']
-            self.assertEqual(len(rows), 4)
+            self.assertEqual([row['model'] for row in rows], ['base', 'psr', 'mix75', 'mixed', 'mix25', 'nsr'])
             for row in rows:
                 self.assertEqual(row["status"], "pending")
                 self.assertIsNone(row["pass1"])

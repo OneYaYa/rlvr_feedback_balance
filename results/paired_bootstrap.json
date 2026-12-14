@@ -1,0 +1,222 @@
+[
+  {
+    "model": "psr",
+    "split": "test",
+    "metric": "pass1",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 4.536264847106394,
+    "lower": 3.436947182208744,
+    "upper": 5.572403335860499,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "psr",
+    "split": "test",
+    "metric": "pass2",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 3.5228708617639626,
+    "lower": 2.1781652767247914,
+    "upper": 4.751200404346726,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "psr",
+    "split": "test",
+    "metric": "pass4",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 2.602982057113975,
+    "lower": 0.9805408137477887,
+    "upper": 4.16477129138236,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "psr",
+    "split": "test",
+    "metric": "pass6",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 1.8953752843062925,
+    "lower": -0.0758150113722517,
+    "upper": 3.9423805913570886,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix75",
+    "split": "test",
+    "metric": "pass1",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 4.20773313115997,
+    "lower": 3.1460070760677286,
+    "upper": 5.344958301743745,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix75",
+    "split": "test",
+    "metric": "pass2",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 2.9517311094263325,
+    "lower": 1.6374778872883498,
+    "upper": 4.3265099823098305,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix75",
+    "split": "test",
+    "metric": "pass4",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 1.384887541066464,
+    "lower": -0.38931008339651274,
+    "upper": 3.154409906494816,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix75",
+    "split": "test",
+    "metric": "pass6",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 0.45489006823351025,
+    "lower": -1.6679302501895377,
+    "upper": 2.6535253980288096,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mixed",
+    "split": "test",
+    "metric": "pass1",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 5.168056608541824,
+    "lower": 4.01819560272934,
+    "upper": 6.267374273439473,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mixed",
+    "split": "test",
+    "metric": "pass2",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 3.401566843568359,
+    "lower": 2.1477129138236033,
+    "upper": 4.660222390700024,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mixed",
+    "split": "test",
+    "metric": "pass4",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 2.0975486479656302,
+    "lower": 0.47005307050796036,
+    "upper": 3.6998989133181697,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mixed",
+    "split": "test",
+    "metric": "pass6",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 1.592115238817286,
+    "lower": -0.45489006823351025,
+    "upper": 3.639120545868082,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix25",
+    "split": "test",
+    "metric": "pass1",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 4.763709881223148,
+    "lower": 3.613848875410665,
+    "upper": 5.900935051806925,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix25",
+    "split": "test",
+    "metric": "pass2",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 3.3257518321961075,
+    "lower": 1.9054839524892588,
+    "upper": 4.660222390700024,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix25",
+    "split": "test",
+    "metric": "pass4",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 1.7285822592873386,
+    "lower": -0.025398028809704667,
+    "upper": 3.436947182208744,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "mix25",
+    "split": "test",
+    "metric": "pass6",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 0.6065200909780136,
+    "lower": -1.4404852160727823,
+    "upper": 2.6535253980288096,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "nsr",
+    "split": "test",
+    "metric": "pass1",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 3.500126358352287,
+    "lower": 2.4008086934546373,
+    "upper": 4.5741723527925195,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "nsr",
+    "split": "test",
+    "metric": "pass2",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 2.441243366186505,
+    "lower": 1.1624968410411924,
+    "upper": 3.6896638867829163,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "nsr",
+    "split": "test",
+    "metric": "pass4",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 1.7690169320192062,
+    "lower": 0.18688400303260036,
+    "upper": 3.411675511751327,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  {
+    "model": "nsr",
+    "split": "test",
+    "metric": "pass6",
+    "unit": "percentage_points",
+    "mean_b_minus_a": 1.4404852160727823,
+    "lower": -0.45489006823351025,
+    "upper": 3.4893858984078743,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  }
+]

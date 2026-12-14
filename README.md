@@ -1,62 +1,43 @@
 # RLVR Feedback Balance
 
-Compare positive, negative, and mixed group-centered feedback for LoRA fine-tuning of `Qwen/Qwen2.5-Math-1.5B-Instruct` on GSM8K.
+How does the balance between positive and negative feedback affect math reasoning? We trained five LoRA adapters from Qwen2.5-0.5B-Instruct on GSM8K. Each run used the same 1,000 training questions and six sampled responses per question. The initial Instruct model serves as the baseline.
 
-This repository includes experiment code, tests, a finite-policy laboratory, and a completed English report with saved results in [final_submission](final_submission/README.md). See [REMOTE_RUNBOOK.md](REMOTE_RUNBOOK.md) for setup and commands, and the [reproducibility notes](final_submission/reproducibility/README.md) for the recorded experiment settings.
+## GSM8K test results
 
-## Feedback method
+The balanced setting (λ = 0.50) had the highest sampled pass@1 at **44.83%**, up **5.17 percentage points** from the initial model. Positive-only feedback (λ = 1) had the highest pass@6 at **74.60%**. These rankings describe one training seed across the five settings.
 
-Each question receives six sampled responses. Reward is 1 when the final numeric answer parses successfully and equals the reference answer, and 0 otherwise. Generated code is never executed.
+| Model | Positive weight λ | pass@1 | pass@2 | pass@4 | pass@6 |
+|---|---:|---:|---:|---:|---:|
+| Initial Instruct | — | 39.66% | 54.18% | 66.66% | 72.71% |
+| PSR | 1.00 | 44.20% | 57.70% | 69.26% | 74.60% |
+| Mix75 | 0.75 | 43.87% | 57.13% | 68.04% | 73.16% |
+| Mixed | 0.50 | 44.83% | 57.58% | 68.75% | 74.30% |
+| Mix25 | 0.25 | 44.43% | 57.50% | 68.39% | 73.31% |
+| NSR | 0.00 | 43.16% | 56.62% | 68.43% | 74.15% |
 
-```text
-A_i = r_i - mean_group(r)
-PSR:   B_i = max(A_i, 0)
-NSR:   B_i = min(A_i, 0)
-Mixed: B_i = 0.5 * A_i
+Each model answered all 1,319 test questions six times. The evaluator estimates pass@k from the number of correct samples per question. It accepts a correct final number in boxed or plain-text form. The paired bootstrap intervals compare each adapter with the initial model by resampling test questions. [Results table](results/summary.csv) · [Paired intervals](results/paired_bootstrap.json) · [Training curves](results/training_curves.png)
+
+![Sampled pass rates on the GSM8K test split](results/test_comparison.png)
+
+## Controlled comparisons
+
+Two additional runs used λ = 0.50. Replacing the per-question mean reward with a fixed baseline of 0.5 yielded **44.10%** pass@1. Changing the training seed from 42 to 123 yielded **45.29%**. Both runs used the same GSM8K split and evaluation settings. [Ablation results](results/ablation/summary.csv)
+
+## Run the experiment
+
+Use Linux, Python 3.11 and one BF16-capable NVIDIA GPU. The recorded run used an RTX 5090. The first stage downloads the model and prepares GSM8K. Run the commands from the repository root after installing the dependencies in the [setup guide](ssh_run/REMOTE_RUNBOOK.md).
+
+```bash
+cd ssh_run
+source scripts/remote_env.sh &&
+bash scripts/run_stage.sh train --config configs/llm-1000.json --run-dir runs/qwen25-05b-1000q &&
+bash scripts/run_stage.sh evaluate --config configs/llm-1000.json --run-dir runs/qwen25-05b-1000q &&
+bash scripts/run_stage.sh ablation --config configs/llm-1000.json --run-dir runs/qwen25-05b-1000q
 ```
 
-Training uses B directly, with `advantage_rescale=1.0`; there is no magnitude matching, standard-deviation normalization, or second centering step. All-correct and all-wrong groups have zero advantage. Entirely zero-signal batches consume their data budget and retain generation records, but skip optimizer and scheduler updates.
+## Repository guide
 
-These method names describe weighting after group centering. They differ from raw-feedback PSR/NSR and from the magnitude-matched variant in the [original proposal](RLVR_Project_Proposal.pdf).
-
-## Model and verifier
-
-The frozen BF16 Instruct model uses its chat template, a fixed system instruction, and question-only user messages. Reference answers never enter the model input. LoRA updates q/k/v/o projections with rank 8, alpha 16, and dropout 0. Each method starts independently from the same initial model, seed, and adapter initialization.
-
-`numeric_final_marker_v3` in `src/eval_metrics.py` selects the last explicit boxed or `####` final-answer marker, including standalone literal `boxed{number}`. Supported decimal numbers are normalized with Decimal and compared exactly. Restricted same-line unit suffixes are accepted; malformed final markers, unsupported expressions, and nonterminal continuations are rejected. The verifier does not infer answers from arbitrary prose or fall back to an earlier marker when the last marker is invalid. Parsing success is separate from numerical correctness.
-
-The loss calls pinned TRL 0.19.1 GRPO code with `dr_grpo`, `scale_rewards=False`, beta 0, epsilon 0.2, and one iteration. Microbatch losses are weighted by their share of the actual rollout response count, with normalization by actual responses times maximum completion length.
-
-## Default and recorded settings
-
-| Setting | Repository default | Completed experiment |
-|---|---:|---:|
-| Maximum rollout batches per method | 100 | 125 |
-| Questions per rollout | 6 | 8 |
-| Responses per question | 6 | 6 |
-| Responses per method | 3,600 | 6,000 |
-
-Other defaults are in [configs/llm.json](configs/llm.json): train/validation/test sizes 6,973/500/1,319; seed 42; generation microbatch 18; loss microbatch 6; prompt/completion limits 1,024 tokens; learning rate 1e-5; checkpoint interval five batches. Validation is disabled by default. The effective recorded configuration is in [llm.actual.json](final_submission/reproducibility/code/configs/llm.actual.json).
-
-All four recorded models were evaluated on 1,319 test questions with six responses per question. `base` denotes the initial Instruct baseline. Sampled pass@1/2/4/6 uses the combinatorial estimator; pass@1 is not greedy accuracy. Paired bootstrap intervals resample questions and do not establish stability across training seeds.
-
-| Model | pass@1 | pass@2 | pass@4 | pass@6 |
-|---|---:|---:|---:|---:|
-| Initial Instruct | 74.97% | 84.08% | 89.85% | 91.81% |
-| PSR | 75.87% | 84.28% | 89.49% | 91.66% |
-| NSR | 76.12% | 84.48% | 89.64% | 91.81% |
-| Mixed | 76.17% | 84.67% | 90.06% | 92.12% |
-
-All methods improved sampled pass@1 in this run. Method-to-method intervals include zero; these results do not establish a best method across seeds. The recorded training and evaluation-generation workload totals 25.58 hours.
-
-## Repository contents
-
-- `llm/`, `run_llm.py`: data preparation, checks, training, evaluation, checkpoint recovery, and summaries.
-- `src/`, `run_finite.py`, `notebooks/`: numerical verifier and the original synthetic finite-policy laboratory.
-- `configs/`, `scripts/`, `tools/`, `tests/`: configuration, environment helpers, diagnostics, and tests.
-- `final_submission/`: English report sources, upload-ready Overleaf ZIP, figures, result tables, evidence, analysis scripts, and a source snapshot.
-- `RLVR_Project_Proposal.pdf`, `midterm_report_sample.pdf`: project proposal and reference report.
-
-For the finite-policy laboratory, install `requirements.txt` and run `python run_finite.py --config configs/raw-finite.json --out results/finite/example`. Its synthetic outcomes are separate from LLM measurements.
-
-Large local assets, raw run directories, checkpoints, and caches follow `.gitignore`. The compact report bundle contains saved results and evidence; rebuilding every figure requires the original full response banks described in the reproducibility notes.
+- [Experiment code](ssh_run/) includes the training loop, numeric verifier, evaluation pipeline and [recorded configuration](ssh_run/configs/llm-1000.json).
+- [Training records](results/training/) contain rollout metrics, effective configurations and training summaries for all seven adapters.
+- [Evaluation records](results/evaluation/) contain aggregate and per-question scores for all eight models. Checkpoint paths in the records refer to the original training server.
+- [Tests](tests/) cover feedback weighting, answer extraction, sampling, checkpoint recovery and the TRL loss. Run `python -m pytest -q` from the repository root.

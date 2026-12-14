@@ -1,9 +1,50 @@
-"""Remote-only regression cases for the actual final-answer reward contract; not run locally."""
+"""GSM8K final-answer reward regression cases."""
 import unittest
-from src.eval_metrics import parse_answer, parse_answer_details, verify_answer, VERIFIER_VERSION
+from src.eval_metrics import (parse_answer, parse_answer_details, verify_answer,
+                              VERIFIER_VERSION, LENIENT_VERIFIER, BOXED_VERIFIER)
 
 
 class NumericFinalAnswer(unittest.TestCase):
+    def test_lenient_reward_table(self):
+        for text, answer, lenient, strict in (
+            (r'\boxed{12}', '12', 1, 1),
+            ('The answer is 12.', '12', 1, 0),
+            (r'\boxed{13}', '13', 0, 0),
+            ('The answer is 13.', '13', 0, 0),
+            ("I'm not sure.", None, 0, 0),
+        ):
+            with self.subTest(text=text):
+                verdict = verify_answer(text, '12', LENIENT_VERIFIER)
+                self.assertEqual(verdict['parsed_answer'], answer)
+                self.assertEqual(verdict['reward'], lenient)
+                self.assertEqual(verify_answer(text, '12', BOXED_VERIFIER)['reward'], strict)
+
+    def test_lenient_extracts_numeric_conclusions(self):
+        for text, gold in (
+            ('12', '12'),
+            ('There are 12 apples.', '12'),
+            ('#### **$1,200.00**', '1200'),
+            (r'Final answer: \(−0.50\)', '-0.5'),
+            ('The answer is **12** apples across 3 baskets.', '12'),
+            ('4 + 8 = 12', '12'),
+            (r'Final: \boxed{12', '12'),
+            (r'First \boxed{5}. The total is 12.', '12'),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(verify_answer(text, gold, LENIENT_VERIFIER)['reward'], 1)
+
+    def test_lenient_does_not_look_for_the_reference_in_reasoning(self):
+        text = 'Starting from 12, add 1. The final answer is 13.'
+        for gold, reward in [('12', 0), ('13', 1)]:
+            verdict = verify_answer(text, gold, LENIENT_VERIFIER)
+            self.assertEqual(verdict['parsed_answer'], '13')
+            self.assertEqual(verdict['reward'], reward)
+        for text in (r'\boxed{12} then #### unknown', 'The answer is not 12.',
+                     'Answer: 24 / 12', r'\boxed{\frac{24}{12}}', 'Answer: 12,34', r'\boxed{12} + 1'):
+            with self.subTest(text=text):
+                self.assertIsNone(verify_answer(text, '12', LENIENT_VERIFIER)['parsed_answer'])
+                self.assertEqual(verify_answer(text, '12', BOXED_VERIFIER)['reward'], 0)
+
     def test_actual_instruct_check_unit_suffixes(self):
         for text, expected in [(r'So, Weng earned \(\boxed{10}\) dollars.', '10'),
                                (r'Thus, Natalia sold a total of \(\boxed{72}\) clips in April and May.', '72'),

@@ -12,6 +12,7 @@ from tokenizers.models import WordLevel
 from transformers import Qwen2Config, Qwen2ForCausalLM, PreTrainedTokenizerFast
 from trl import GRPOConfig, GRPOTrainer
 from llm.advantages import shape_advantages
+from llm.common import ARMS
 from llm.model import loss_batch
 
 
@@ -41,7 +42,7 @@ class TRLContract(unittest.TestCase):
             trainer = GRPOTrainer(model=model, args=args, processing_class=tokenizer,
                                   train_dataset=Dataset.from_list([{"prompt": "q"}]),
                                   reward_funcs=lambda completions, **kw: [0.] * len(completions))
-            for arm in ("psr", "nsr", "mixed"):
+            for arm in ARMS:
                 _, b, _ = shape_advantages([1, 0, 1, 0, 1, 0], 6, arm)
                 model.zero_grad(set_to_none=True)
                 full = trainer.compute_loss(model, loss_batch(pairs, b, tokenizer, device="cpu"))

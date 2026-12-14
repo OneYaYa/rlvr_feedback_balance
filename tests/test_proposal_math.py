@@ -5,6 +5,7 @@ import unittest
 import numpy as np
 import torch
 from llm.advantages import shape_advantages
+from llm.common import ARMS, FIXED_HALF_BASELINE
 from llm.model import loss_batch, prompt_text
 from llm.train import PromptSampler
 from src.eval_metrics import (canonical_number, parse_answer, gold_answer,
@@ -30,7 +31,8 @@ class ProposalMathematics(unittest.TestCase):
     def test_polarity_without_rescaling(self):
         r = [1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0]
         expected = torch.tensor([.75, -.25, -.25, -.25, .25, .25, .25, -.75, 0, 0, 0, 0, 0, 0, 0, 0])
-        for arm in ("psr", "nsr", "mixed"):
+        weights = {"psr": 1.0, "mix75": 0.75, "mixed": 0.5, "mix25": 0.25, "nsr": 0.0}
+        for arm, positive in weights.items():
             a, b, stats = shape_advantages(r, 4, arm)
             torch.testing.assert_close(a, expected)
             self.assertEqual(stats['rescale'], 1.0)
@@ -47,10 +49,10 @@ class ProposalMathematics(unittest.TestCase):
                 self.assertTrue(bool((b <= 0).all()))
                 self.assertLess(float(b.mean()), 0)
             else:
-                torch.testing.assert_close(a * 0.5, b)
+                torch.testing.assert_close(positive * a.clamp(min=0) + (1 - positive) * a.clamp(max=0), b)
 
     def test_all_correct_and_all_wrong_have_no_signal(self):
-        for arm in ("psr", "nsr", "mixed"):
+        for arm in ARMS:
             for r in ([0] * 8, [1] * 8, [0] * 4 + [1] * 4):
                 a, b, stats = shape_advantages(r, 4, arm)
                 self.assertFalse(stats["has_signal"])
@@ -62,6 +64,21 @@ class ProposalMathematics(unittest.TestCase):
         for r in ([], [0, 1, 0], [.5, 1, 0, 1], [float("nan")] * 4):
             with self.assertRaises(ValueError):
                 shape_advantages(r, 4, "psr")
+
+    def test_fixed_baseline_preserves_signal_in_homogeneous_groups(self):
+        rewards = [1] * 6 + [0] * 6 + [1, 0, 0, 0, 0, 0]
+        centered, _, control = shape_advantages(rewards, 6, "mixed")
+        a, b, fixed = shape_advantages(rewards, 6, "mixed", FIXED_HALF_BASELINE)
+        expected = torch.tensor(rewards, dtype=torch.float32) - 0.5
+        torch.testing.assert_close(a, expected)
+        torch.testing.assert_close(b, expected * 0.5)
+        torch.testing.assert_close(centered[:12], torch.zeros(12))
+        self.assertEqual(control["zero_signal_groups"], 2)
+        self.assertEqual(fixed["zero_signal_groups"], 0)
+        self.assertTrue(fixed["has_signal"])
+        for homogeneous in ([1] * 6, [0] * 6):
+            _, _, stats = shape_advantages(homogeneous, 6, "mixed", FIXED_HALF_BASELINE)
+            self.assertTrue(stats["has_signal"])
 
     def test_padding_masks_keep_eos_when_pad_equals_eos(self):
         pairs = [(torch.tensor([2, 3]), torch.tensor([7, 0])),
