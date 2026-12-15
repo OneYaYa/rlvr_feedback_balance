@@ -4,20 +4,24 @@ How does the balance between positive and negative feedback affect math reasonin
 
 ## GSM8K test results
 
-The balanced setting (λ = 0.50) had the highest sampled pass@1 at **44.83%**, up **5.17 percentage points** from the initial model. Positive-only feedback (λ = 1) had the highest pass@6 at **74.60%**. These rankings describe one training seed across the five settings.
+Mixed (λ = 0.50) led on pass@1, gaining **5.17 percentage points** over Base. PSR (λ = 1) led on pass@2, pass@4 and pass@6. **Bold** marks the highest score in each column for this training seed.
 
 | Model | Positive weight λ | pass@1 | pass@2 | pass@4 | pass@6 |
 |---|---:|---:|---:|---:|---:|
-| Initial Instruct | — | 39.66% | 54.18% | 66.66% | 72.71% |
-| PSR | 1.00 | 44.20% | 57.70% | 69.26% | 74.60% |
+| Base (Initial Instruct) | — | 39.66% | 54.18% | 66.66% | 72.71% |
+| PSR | 1.00 | 44.20% | **57.70%** | **69.26%** | **74.60%** |
 | Mix75 | 0.75 | 43.87% | 57.13% | 68.04% | 73.16% |
-| Mixed | 0.50 | 44.83% | 57.58% | 68.75% | 74.30% |
+| Mixed | 0.50 | **44.83%** | 57.58% | 68.75% | 74.30% |
 | Mix25 | 0.25 | 44.43% | 57.50% | 68.39% | 73.31% |
 | NSR | 0.00 | 43.16% | 56.62% | 68.43% | 74.15% |
 
-Each model answered all 1,319 test questions six times. The evaluator estimates pass@k from the number of correct samples per question. It accepts a correct final number in boxed or plain-text form. The paired bootstrap intervals compare each adapter with the initial model by resampling test questions. [Results table](results/summary.csv) · [Paired intervals](results/paired_bootstrap.json) · [Training curves](results/training_curves.png)
+![GSM8K gains over Base in percentage points. Mixed leads pass@1 (+5.17). PSR leads pass@2 (+3.52), pass@4 (+2.60) and pass@6 (+1.90).](results/test_comparison.png)
 
-![Sampled pass rates on the GSM8K test split](results/test_comparison.png)
+Each bar shows the adapter’s score minus the Base score in percentage points (pp), calculated before rounding. All five adapters improved on Base across all four metrics.
+
+Each model answered all 1,319 test questions six times. The evaluator estimates pass@k from the number of correct samples per question. It accepts a correct final number in boxed or plain-text form. The paired bootstrap intervals compare each adapter with Base by resampling test questions.
+
+[Results table](results/summary.csv) · [Paired intervals](results/paired_bootstrap.json) · [Training curves](results/training_curves.png) · [Plot script](results/plot_gains.py)
 
 ## Controlled comparisons
 
